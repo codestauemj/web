@@ -1,24 +1,33 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+## Run Locally
 
-First, run the development server:
+In PowerShell, open the project folder and start the development server:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```powershell
+cd "D:\codesta coding\codesta-site"
+npm.cmd run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open the React/Next.js version at [http://localhost:3000](http://localhost:3000). The editable standalone HTML version is at [http://localhost:3000/codesta-html/index.html](http://localhost:3000/codesta-html/index.html).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Contact Form Email
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The contact form sends messages to `codesta.uemj@uem.edu.in` through Nodemailer. Copy `.env.example` to `.env.local` and replace the example values with your SMTP provider's host, port, username, password, and verified sender address. Keep the real credentials in `.env.local` or your deployment's environment settings; never commit them. Restart the development server after changing environment variables.
+
+Edit the standalone version here:
+
+- `public/codesta-html/index.html` for page content
+- `public/codesta-html/style.css` for styling
+- `public/codesta-html/script.js` for filters, gallery, menu and other interactions
+
+Save your edits, then refresh the standalone page in the browser. The existing React version remains available at the root URL.
+
+Team cards and photo placeholders:
+
+- The React version's team sections and member names are in `src/data/teamData.ts`. Add portraits under `public/team/` and change that member's `image` path to `/team/your-photo.jpg`.
+- The standalone version's team profiles are in `public/codesta-html/script.js`. Add portraits under `public/team/` and set that member's `image` to `/team/your-photo.jpg`.
+- Both versions show a placeholder until you add a portrait. People listed in more than one team have a card for each role.
 
 ## Learn More
 
